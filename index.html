@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tarazy — контроль порций на потоке для производственных кухонь на iiko</title>
-<meta name="description" content="Tarazy — система контроля порций для производственных кухонь на iiko. Каждая порция взвешена с допуском ±2%, КБЖУ, состав и штрих-код EAN-13 на этикетке, план дня из накладных iiko.">
+<meta name="description" content="Tarazy — система контроля порций для производственных кухонь на iiko. Каждая порция взвешена с допуском ±2%, КБЖУ, состав и штрих-код EAN-13 на этикетке, план дня из накладных iiko. Tarazy Robot набирает в iikoOffice инвентаризации, акты списания и приходные накладные.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -195,6 +195,42 @@
   .hw-card p{color:#c8e6db;font-size:15.5px}
   .hw-card .badge{display:inline-block;margin-top:22px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:999px}
 
+  /* ---------- ROBOT ---------- */
+  .robot{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+  .robot::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 520px at 12% 0%,rgba(29,158,117,.26),transparent 62%)}
+  .robot .wrap{position:relative;z-index:2}
+  .robot .kicker{color:#7fe0bd}
+  .robot .kicker::before{background:#42d8a4}
+  .robot h2{color:#fff}
+  .robot .sec-head p{color:#a7c4ba}
+  .rb-docs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rb-doc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:28px 26px}
+  .rb-doc .ico{width:44px;height:44px;border-radius:12px;background:rgba(66,216,164,.14);display:flex;align-items:center;justify-content:center;color:#42d8a4;margin-bottom:18px}
+  .rb-doc .ico svg{width:23px;height:23px}
+  .rb-doc h3{font-size:19px;font-weight:700;color:#fff;margin-bottom:9px;letter-spacing:-.01em}
+  .rb-doc p{font-size:14.5px;color:#a7c4ba;line-height:1.55}
+  .rb-doc .tag{display:inline-block;margin-top:15px;font-size:12.5px;font-weight:600;color:#42d8a4;background:rgba(66,216,164,.12);padding:5px 11px;border-radius:999px}
+  .rb-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+  .rb-st{border-top:2px solid rgba(66,216,164,.35);padding-top:18px}
+  .rb-st .num{font-size:13px;font-weight:700;color:#42d8a4;letter-spacing:.1em;margin-bottom:10px}
+  .rb-st h4{font-size:16px;font-weight:700;color:#fff;margin-bottom:7px}
+  .rb-st p{font-size:14px;color:#a7c4ba;line-height:1.55}
+  .rb-split{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:40px;align-items:start}
+  .rb-safe{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:34px 32px}
+  .rb-safe h3{font-size:20px;font-weight:700;color:#fff;margin-bottom:20px}
+  .rb-safe ul{list-style:none}
+  .rb-safe li{display:flex;gap:12px;font-size:14.5px;color:#a7c4ba;line-height:1.55;margin-bottom:15px}
+  .rb-safe li:last-child{margin-bottom:0}
+  .rb-safe li svg{width:19px;height:19px;flex:none;color:#42d8a4;margin-top:3px}
+  .rb-safe li b{color:#fff;font-weight:600}
+  .rb-card{background:linear-gradient(155deg,var(--green-dark),var(--green-deep));border-radius:24px;padding:34px 32px}
+  .rb-card h3{font-size:21px;font-weight:700;color:#fff;margin-bottom:12px;letter-spacing:-.01em}
+  .rb-card p{color:#c8e6db;font-size:15px;margin-bottom:14px}
+  .rb-card .badge{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:999px;color:#fff}
+  .rb-card .btn{margin-top:22px;justify-content:center;width:100%}
+  @media(max-width:920px){.rb-docs{grid-template-columns:1fr}.rb-flow{grid-template-columns:1fr 1fr}.rb-split{grid-template-columns:1fr}}
+  @media(max-width:560px){.rb-flow{grid-template-columns:1fr}}
+
   /* ---------- PRICING ---------- */
   .pricing{background:var(--bg-soft)}
   .price-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:stretch}
@@ -285,6 +321,7 @@
       <a href="#features">Возможности</a>
       <a href="#how">Как работает</a>
       <a href="#video">Видео</a>
+      <a href="#robot">Робот</a>
       <a href="#pricing">Стоимость</a>
     </nav>
     <div class="nav-cta">
@@ -300,6 +337,7 @@
     <a href="#features">Возможности</a>
     <a href="#how">Как работает</a>
     <a href="#video">Видео</a>
+    <a href="#robot">Робот</a>
     <a href="#pricing">Стоимость</a>
     <a href="#cta" class="btn btn-primary">Связаться</a>
   </div>
@@ -480,6 +518,80 @@
   </div>
 </section>
 
+<!-- ROBOT -->
+<section class="block robot" id="robot">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Отдельный продукт</div>
+      <h2>Tarazy Robot — набирает документы в iikoOffice вместо человека</h2>
+      <p>Инвентаризация, акт списания и приходная накладная от поставщика. Фотография рукописного листа или скан накладной — на выходе документ, набранный в iiko строка за строкой. Работает поверх iikoOffice сам по себе: весы, станции и остальная Tarazy для этого не нужны.</p>
+    </div>
+
+    <div class="rb-docs">
+      <div class="rb-doc reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8"/><path d="M4 4h5v5H4z"/><path d="M9 12h8M9 16h8"/></svg></div>
+        <h3>Инвентаризация</h3>
+        <p>Рукописные листы ревизии — с фотографии. Робот сам раскладывает позиции на две очереди (заготовки с блюдами и товары) и набирает их в открытый документ. Весовой и фасованный товар набираются разными цепочками — как того требует iiko.</p>
+        <span class="tag">Сотни позиций за один прогон</span>
+      </div>
+      <div class="rb-doc reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></div>
+        <h3>Акт списания</h3>
+        <p>Тот же лист, тот же словарь, та же механика. Причину, склад и дату бухгалтер ставит в шапке документа сам — робот отвечает только за табличную часть и не трогает то, что решает человек.</p>
+        <span class="tag">Общий словарь с ревизией</span>
+      </div>
+      <div class="rb-doc reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13v10H3z"/><path d="M16 10h3.5L22 13v4h-6"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+        <h3>Приходная накладная</h3>
+        <p>Код, количество и сумма из накладной поставщика, при необходимости — ставка НДС. Цену робот не набирает вовсе: iiko выводит её из суммы сама. Ревизия бывает раз в месяц, приход — каждый день, и здесь робот отыгрывает больше всего.</p>
+        <span class="tag">Свой словарь по каждому поставщику</span>
+      </div>
+    </div>
+
+    <div class="rb-flow">
+      <div class="rb-st reveal">
+        <div class="num">01</div>
+        <h4>Фото или PDF</h4>
+        <p>Снимите лист ревизии телефоном или загрузите накладную файлом. Многостраничный документ разбирается постранично.</p>
+      </div>
+      <div class="rb-st reveal">
+        <div class="num">02</div>
+        <h4>Распознавание</h4>
+        <p>ИИ читает рукописный лист или печатный бланк и раскладывает его в таблицу «позиция · количество». Почерк повара — обычный рабочий случай, а не исключение.</p>
+      </div>
+      <div class="rb-st reveal">
+        <div class="num">03</div>
+        <h4>Сверка со справочником</h4>
+        <p>Каждая строка ложится на номенклатуру вашей iiko. Словарь запоминает, как «картошка» из листа соотносится с системным именем, — со второй-третьей ревизии почти всё узнаётся само.</p>
+      </div>
+      <div class="rb-st reveal">
+        <div class="num">04</div>
+        <h4>Набор в iikoOffice</h4>
+        <p>Вы открываете документ и ставите курсор в строку поиска — дальше робот набирает строки одну за другой, около трёх-четырёх секунд на позицию, и не устаёт к трёхсотой.</p>
+      </div>
+    </div>
+
+    <div class="rb-split">
+      <div class="rb-safe reveal">
+        <h3>Человек остаётся главным — четыре предохранителя</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b>Пробная строка.</b> Робот набирает первую позицию и замирает: вы смотрите, что код, количество и сумма попали в нужные ячейки, и только потом даёте продолжить.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ни одной молча пропущенной строки.</b> Пока по каждой распознанной позиции нет вашего решения, кнопка «Старт» не загорается.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b>Сверка сумм в накладной.</b> Сумма строк проверяется против «Итого» поставщика — до набора, и против общей суммы документа iiko — после.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b>Аварийный стоп.</b> Esc останавливает набор в любой момент, а при потере фокуса окна iikoOffice робот замирает сам.</span></li>
+        </ul>
+      </div>
+      <div class="rb-card reveal">
+        <h3>Опыт по номенклатуре — с первого дня</h3>
+        <p>Узкое место ревизии — не скорость пальцев, а знание справочника: новому бухгалтеру нужны месяцы, чтобы понимать, какая позиция в iiko стоит за словом из листа. Робот приносит это знание готовым.</p>
+        <p>Импорта инвентаризаций и приходных накладных в iiko по API нет — поэтому робот работает так же, как человек: через окно iikoOffice. Только не ошибается в имени позиции и не сбивается на третьем часу.</p>
+        <span class="badge">Проверено на боевой кухне</span>
+        <a href="#cta" class="btn" style="background:#fff;color:var(--green-dark)">Узнать про Tarazy Robot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PRICING -->
 <section class="block pricing" id="pricing">
   <div class="wrap">
@@ -498,6 +610,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Обновления включены</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Установка, обучение и железо — через партнёра</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Premium-обучение по КБЖУ и ТТК — отдельно</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> <a href="#robot" style="border-bottom:1px solid rgba(29,158,117,.4)">Tarazy Robot</a> — отдельная подписка, стоимость по запросу</li>
         </ul>
       </div>
       <div class="price-side reveal">
